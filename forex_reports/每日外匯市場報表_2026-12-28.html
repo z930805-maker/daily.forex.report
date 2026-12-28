@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球外匯市場主要貨幣動態資訊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2447; --navy-light:#13376b; --green:#0e3d2e; --green-light:#155c45;
+    --brown:#3e2416; --brown-light:#5a3620; --up:#c0392b; --dn:#1e8449; --flat:#7f8c8d;
+    --bg:#eef1f6; --card:#ffffff; --border:#e3e7ee; --text:#1b2430; --muted:#6b7686;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Noto Sans TC','Noto Sans CJK TC',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+  .mono{font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 44px;}
+
+  .banner{background:linear-gradient(135deg,var(--navy) 0%,#061225 100%);color:#fff;
+    padding:34px 32px;border-radius:16px;box-shadow:0 2px 10px rgba(11,36,71,.25);margin-bottom:26px;}
+  .banner h1{margin:0 0 10px;font-size:34px;font-weight:900;letter-spacing:.5px;}
+  .banner .date{font-family:'IBM Plex Mono','DejaVu Sans Mono',monospace;font-size:17px;opacity:.85;}
+
+  .section{margin-bottom:30px;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.08);}
+  .section-head{padding:16px 22px;color:#fff;font-weight:700;font-size:19px;border-radius:14px 14px 0 0;}
+  .sec1 .section-head, .sec2 .section-head{background:linear-gradient(90deg,var(--navy),var(--navy-light));}
+  .sec3 .section-head{background:linear-gradient(90deg,var(--green),var(--green-light));}
+  .sec4 .section-head{background:linear-gradient(90deg,var(--brown),var(--brown-light));}
+  .sec-line .section-head{background:#2c3440;}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);}
+  th,td{padding:13px 14px;border-bottom:1px solid var(--border);font-size:15.5px;text-align:right;white-space:nowrap;}
+  th{background:#f8f9fb;color:var(--muted);font-weight:600;font-size:14px;}
+  th:first-child,td:first-child{text-align:left;font-weight:600;}
+  tbody tr:nth-child(even){background:#fafbfd;}
+  .up{color:var(--up);font-weight:700;}
+  .dn{color:var(--dn);font-weight:700;}
+  .flat{color:var(--flat);}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;}
+  .scroll.scroll-bottom{border-radius:0 0 14px 14px;}
+  .scroll-hint{display:none;font-size:11.5px;color:var(--muted);text-align:center;padding:6px 0 2px;background:#fbfbfc;}
+  .note{font-size:13.5px;color:var(--muted);padding:15px 20px;background:#fbfbfc;border-top:1px solid var(--border);line-height:1.8;}
+  .section .note{border-radius:0 0 14px 14px;}
+  .footer{text-align:center;font-size:13px;color:var(--muted);padding:22px 0 4px;}
+
+  .line-box{background:var(--card);border-radius:0 0 14px 14px;padding:22px 24px 26px;}
+  .line-box p{margin:0 0 12px;font-size:16px;line-height:1.95;}
+  .line-box .line-content{font-size:16px;line-height:1.95;white-space:normal;}
+
+  @media print{
+    thead{display:table-header-group;}
+    tr{break-inside:avoid;page-break-inside:avoid;}
+    .section-head{break-after:avoid-page;}
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:14px 10px 32px;}
+    .banner{padding:24px 20px;border-radius:12px;}
+    .banner h1{font-size:23px;}
+    .banner .date{font-size:14px;}
+    .section-head{font-size:16px;padding:13px 16px;}
+    .scroll-hint{display:block;}
+    .sec1 .scroll.scroll-bottom{border-radius:0;}
+    .sec1 .scroll-hint{border-radius:0 0 14px 14px;padding-bottom:10px;}
+    th,td{padding:10px 10px;font-size:13.5px;}
+    th{font-size:12.5px;}
+    .line-box p, .line-box .line-content{font-size:14.5px;}
+  }
+
+  .site-nav { max-width: 1100px; margin: 0 auto 18px; display: flex; gap: 16px; font-size: 13px; }
+  .site-nav a { color: #1976d2; text-decoration: none; font-weight: 700; padding: 6px 14px; background: #ffffff; border: 1px solid #bbdefb; border-radius: 4px; }
+  .site-nav a:hover { background: #1976d2; color: #fff; }
+  .site-nav a.active { background: #1976d2; color: #fff; }
+
+  @page{size:A4 landscape;margin:8mm 8mm 12mm;}
+  @media print{
+    body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .wrap{max-width:none;padding:0;}
+    .site-nav,.scroll-hint,.footer{display:none;}
+    .banner{padding:9px 20px;margin-bottom:8px;border-radius:8px;}
+    .banner h1{font-size:22px;margin-bottom:4px;}.banner .date{font-size:13px;}
+    .section{margin-bottom:8px;box-shadow:none;break-inside:auto;}
+    .section-head{padding:7px 14px;font-size:14px;border-radius:8px 8px 0 0;}
+    .scroll{overflow:visible;}
+    th,td{padding:3px 10px;font-size:11px;}th{font-size:10.5px;}
+    .note{font-size:10px;line-height:1.55;padding:8px 12px;}
+    .line-box{padding:10px 14px;}.line-box .line-content{font-size:11.5px;line-height:1.6;}
+  }
+</style></head><body><div class="wrap">
+<nav class="site-nav"><a href="../index.html">最新報表</a><a href="../history.html">歷史報表</a></nav>
+<div class="banner"><h1>全球外匯市場主要貨幣動態資訊</h1><div class="date">報表日期：2026-12-28（週一）17:08 台北時間 ‧ 即時牌告</div></div>
+<div class="section sec1"><div class="section-head">1. 匯市：美元基準</div><div class="scroll scroll-bottom"><table>
+<thead><tr><th>項目</th><th>今日值</th><th>昨日收盤值</th><th>今日漲跌</th><th>今日漲跌%</th><th>近三月最低點</th><th>vs低點漲跌</th><th>vs低點%</th></tr></thead>
+<tbody class="mono"><tr><td>美元指數 DXY</td><td>106.45</td><td>106.06</td><td class="up">+0.39</td><td class="up">+0.37%</td><td>100.18</td><td class="up">+6.27</td><td class="up">+6.26%</td></tr>
+<tr><td>USD/TWD</td><td>33.0410</td><td>33.0537</td><td class="dn">-0.0127</td><td class="dn">-0.04%</td><td>31.5980</td><td class="up">+1.4430</td><td class="up">+4.57%</td></tr>
+<tr><td>USD/JPY</td><td>162.790</td><td>161.809</td><td class="up">+0.981</td><td class="up">+0.61%</td><td>156.096</td><td class="up">+6.694</td><td class="up">+4.29%</td></tr>
+<tr><td>USD/EUR</td><td>0.9366</td><td>0.9368</td><td class="dn">-0.0002</td><td class="dn">-0.02%</td><td>0.8699</td><td class="up">+0.0667</td><td class="up">+7.66%</td></tr>
+<tr><td>USD/CNY</td><td>6.6835</td><td>6.6784</td><td class="up">+0.0051</td><td class="up">+0.08%</td><td>6.6480</td><td class="up">+0.0355</td><td class="up">+0.53%</td></tr>
+<tr><td>USD/CHF</td><td>0.8655</td><td>0.8654</td><td class="up">+0.0001</td><td class="up">+0.01%</td><td>0.8129</td><td class="up">+0.0526</td><td class="up">+6.47%</td></tr>
+<tr><td>USD/AUD</td><td>1.5404</td><td>1.5378</td><td class="up">+0.0026</td><td class="up">+0.17%</td><td>1.4006</td><td class="up">+0.1398</td><td class="up">+9.98%</td></tr>
+<tr><td>USD/NZD</td><td>1.8625</td><td>1.8598</td><td class="up">+0.0027</td><td class="up">+0.15%</td><td>1.7394</td><td class="up">+0.1231</td><td class="up">+7.08%</td></tr>
+<tr><td>USD/CAD</td><td>1.4363</td><td>1.4367</td><td class="dn">-0.0004</td><td class="dn">-0.03%</td><td>1.3930</td><td class="up">+0.0433</td><td class="up">+3.11%</td></tr>
+<tr><td>USD/HKD</td><td>7.8387</td><td>7.8361</td><td class="up">+0.0026</td><td class="up">+0.03%</td><td>7.8266</td><td class="up">+0.0121</td><td class="up">+0.15%</td></tr>
+<tr><td>USD/THB</td><td>34.080</td><td>34.040</td><td class="up">+0.040</td><td class="up">+0.12%</td><td>33.060</td><td class="up">+1.020</td><td class="up">+3.09%</td></tr>
+</tbody></table></div><div class="scroll-hint">← 左右滑動可看完整欄位 →</div></div>
+<div class="section sec2"><div class="section-head">2. 匯市：台幣基準</div><div class="scroll"><table>
+<thead><tr><th>項目</th><th>今日值</th><th>昨日收盤值</th><th>今日漲跌</th><th>今日漲跌%</th></tr></thead>
+<tbody class="mono"><tr><td>台幣／美元</td><td>33.0410</td><td>33.0537</td><td class="dn">-0.0127</td><td class="dn">-0.04%</td></tr>
+<tr><td>台幣／日圓</td><td>0.20297</td><td>0.20428</td><td class="dn">-0.00131</td><td class="dn">-0.64%</td></tr>
+<tr><td>台幣／歐元</td><td>35.278</td><td>35.285</td><td class="dn">-0.007</td><td class="dn">-0.02%</td></tr>
+<tr><td>台幣／人民幣</td><td>4.9437</td><td>4.9493</td><td class="dn">-0.0056</td><td class="dn">-0.11%</td></tr>
+<tr><td>台幣／瑞士法郎</td><td>38.176</td><td>38.195</td><td class="dn">-0.019</td><td class="dn">-0.05%</td></tr>
+<tr><td>台幣／澳幣</td><td>21.450</td><td>21.495</td><td class="dn">-0.045</td><td class="dn">-0.21%</td></tr>
+<tr><td>台幣／紐幣</td><td>17.740</td><td>17.773</td><td class="dn">-0.033</td><td class="dn">-0.19%</td></tr>
+<tr><td>台幣／加幣</td><td>23.004</td><td>23.007</td><td class="dn">-0.003</td><td class="dn">-0.01%</td></tr>
+<tr><td>台幣／港幣</td><td>4.2151</td><td>4.2181</td><td class="dn">-0.0030</td><td class="dn">-0.07%</td></tr>
+<tr><td>台幣／泰銖</td><td>0.9695</td><td>0.9710</td><td class="dn">-0.0015</td><td class="dn">-0.16%</td></tr>
+</tbody></table></div><div class="scroll-hint">← 左右滑動可看完整欄位 →</div>
+<div class="note">計算口徑：今日值 = 1 外幣兌台幣 = USD/TWD ÷ USD/外幣，以 Yahoo Finance 即時報價換算；昨日值為 Yahoo 上一交易日 12/24（週四；12/25 聖誕節休市）收盤同口徑換算值。</div></div>
+<div class="section sec3"><div class="section-head">3. 來源兆豐銀行：牌告匯率</div><div class="scroll"><table>
+<thead><tr><th>幣別</th><th>即期買入</th><th>即期賣出</th><th>即期中價</th><th>昨日中間價(估)</th><th>今日漲跌</th><th>今日漲跌%</th><th>近三月最低(估)</th><th>vs低點漲跌</th><th>vs低點%</th></tr></thead>
+<tbody class="mono"><tr><td>美元 USD</td><td>32.980</td><td>33.080</td><td>33.030</td><td>33.054</td><td class="dn">-0.024</td><td class="dn">-0.07%</td><td>31.598</td><td class="up">+1.432</td><td class="up">+4.53%</td></tr>
+<tr><td>日圓 JPY</td><td>0.2010</td><td>0.2051</td><td>0.20305</td><td>0.20428</td><td class="dn">-0.00123</td><td class="dn">-0.60%</td><td>0.20243</td><td class="up">+0.00062</td><td class="up">+0.31%</td></tr>
+<tr><td>港幣 HKD</td><td>4.1860</td><td>4.2460</td><td>4.2160</td><td>4.2181</td><td class="dn">-0.0021</td><td class="dn">-0.05%</td><td>4.0373</td><td class="up">+0.1787</td><td class="up">+4.43%</td></tr>
+<tr><td>歐元 EUR</td><td>35.090</td><td>35.490</td><td>35.290</td><td>35.285</td><td class="up">+0.005</td><td class="up">+0.01%</td><td>36.322</td><td class="dn">-1.032</td><td class="dn">-2.84%</td></tr>
+<tr><td>人民幣 CNY</td><td>4.9170</td><td>4.9670</td><td>4.9420</td><td>4.9493</td><td class="dn">-0.0073</td><td class="dn">-0.15%</td><td>4.7530</td><td class="up">+0.1890</td><td class="up">+3.98%</td></tr>
+<tr><td>英鎊 GBP</td><td>41.970</td><td>42.370</td><td>42.170</td><td>42.143</td><td class="up">+0.027</td><td class="up">+0.06%</td><td>42.664</td><td class="dn">-0.494</td><td class="dn">-1.16%</td></tr>
+<tr><td>澳幣 AUD</td><td>21.330</td><td>21.570</td><td>21.450</td><td>21.495</td><td class="dn">-0.045</td><td class="dn">-0.21%</td><td>22.561</td><td class="dn">-1.111</td><td class="dn">-4.92%</td></tr>
+<tr><td>泰幣 THB</td><td>0.9490</td><td>0.9910</td><td>0.9700</td><td>0.9710</td><td class="dn">-0.0010</td><td class="dn">-0.11%</td><td>0.9558</td><td class="up">+0.0142</td><td class="up">+1.49%</td></tr>
+<tr><td>加拿大幣 CAD</td><td>22.920</td><td>23.120</td><td>23.020</td><td>23.007</td><td class="up">+0.013</td><td class="up">+0.06%</td><td>22.683</td><td class="up">+0.337</td><td class="up">+1.48%</td></tr>
+<tr><td>瑞士法郎 CHF</td><td>38.110</td><td>38.310</td><td>38.210</td><td>38.195</td><td class="up">+0.015</td><td class="up">+0.04%</td><td>38.871</td><td class="dn">-0.661</td><td class="dn">-1.70%</td></tr>
+<tr><td>紐西蘭幣 NZD</td><td>17.650</td><td>17.850</td><td>17.750</td><td>17.773</td><td class="dn">-0.023</td><td class="dn">-0.13%</td><td>18.166</td><td class="dn">-0.416</td><td class="dn">-2.29%</td></tr>
+</tbody></table></div><div class="scroll-hint">← 左右滑動可看完整欄位 →</div>
+<div class="note">即期中價 = (即期買入 + 即期賣出) ÷ 2。來源：兆豐國際商業銀行牌告（twrates.com 彙整）；查詢時網頁顯示之最新更新時間為 2026-12-28 17:06（銀行正常營業，牌告為今日即時報價）。<br>「昨日中間價」與「近三月最低」為<strong>估算值</strong>：兆豐銀行未提供可程式化查詢之歷史牌告，故以 Yahoo Finance 歷史資料（USD/TWD 及各幣別 3 個月內最低/最高點）透過 USD/TWD 橋接反推而得，非兆豐銀行官方歷史牌告數字；「近三月最低」為 USD/TWD 與該幣別個別歷史極值之理論組合值（兩者未必發生於同一交易日），僅供參考。</div></div>
+<div class="section sec4"><div class="section-head">4. 期貨市場：黃金</div><div class="scroll"><table>
+<thead><tr><th>項目</th><th>今日值</th><th>昨日收盤值</th><th>今日漲跌</th><th>今日漲跌%</th><th>近三月最低點</th><th>vs低點漲跌</th><th>vs低點%</th></tr></thead>
+<tbody class="mono"><tr><td>黃金期貨 GC=F（COMEX，近月）</td><td>3,612.40</td><td>3,646.70</td><td class="dn">-34.30</td><td class="dn">-0.94%</td><td>3,425.20</td><td class="up">+187.20</td><td class="up">+5.47%</td></tr></tbody></table></div><div class="scroll-hint">← 左右滑動可看完整欄位 →</div>
+<div class="note">資料來源：Yahoo Finance GC=F（COMEX 黃金近月期貨，美股報價延遲約10分鐘），非黃金現貨 XAU/USD；兩者價格通常僅有小幅價差。</div></div>
+<div class="note" style="border-radius:14px;border:1px solid var(--border);background:#fff;margin-bottom:26px;"><strong>資料來源與交叉驗證說明：</strong><br>
+1. 即時報價（台北時間）：Yahoo Finance 各幣別、美元指數 DX-Y.NYB 與 GC=F 約 16:55～17:15、兆豐牌告 17:06（見區塊 3 說明）；x-rates.com 2026-12-28 17:08 報價作為交叉驗證來源。<br>
+2. 美元基準與台幣基準的「今日值」取 Yahoo Finance 歷史表當日列之即時值，「昨日收盤值」取同表上一交易日 12/24 收盤；USD/EUR、USD/AUD、USD/NZD 由 EUR/USD、AUD/USD、NZD/USD 取倒數。<br>
+3. 美元基準的「近三月最低點」取 Yahoo Finance 歷史資料 2026-09-19～2026-12-28（首筆資料為 09-21） 區間 Low 欄最低值（美元指數 100.18，09-21）；USD/EUR、USD/AUD、USD/NZD 取 EUR/USD、AUD/USD、NZD/USD 區間最高點之倒數；今日各項均未跌破。<br>
+4. 美元指數今日值 106.45 與昨收 106.06 取自 Yahoo Finance DX-Y.NYB（ICE，16:55；昨收為歷史表 12/24 收盤）。以 Yahoo 各幣別報價（瑞典克朗取 x-rates）依 ICE 公式回算約 106.42，與 106.45 相差 0.03%。<br>
+5. 交叉驗證：USD/TWD Yahoo 33.0410 vs x-rates 33.0545，差 0.04%，vs 兆豐中價 33.0300（17:06），差 0.03%；USD/JPY Yahoo 162.790 vs x-rates 162.826，差 0.02%；USD/CNY Yahoo 6.6835 vs x-rates 6.6833，差 0.00%。均在 0.5% 內，通過。<br>6. <strong>查詢窗口推移導致多項近三月極值更新</strong>：查詢起始日推進至 2026-09-19（首筆資料 09-21），9 月中旬之極值已滾出窗口，改採目前窗口內可見之極值：美元指數最低點 99.48→100.18（09-21）；USD/JPY 最低點 154.414→156.096（10-23）；EUR/USD 最高點 1.1556→1.1495（09-21）；NZD/USD 最高點 0.5780→0.5749（09-22）；GBP/USD 最高點 1.3503→1.3502（11-04）；USD/CAD 最低點 1.3898→1.3930（11-04）。兆豐區塊「近三月最低(估)」隨之更新。USD/TWD（31.5980，09-22）、USD/CNY（6.6480，11-03）、USD/CHF（0.8129，11-04）、AUD/USD（0.7140，09-21）、USD/HKD（7.8266，11-27）、USD/THB（33.060，09-22）、黃金（3,425.20，11-25）不變。「距三月低點%」縮小主要源於比較基準改變，非匯率大幅變動。<br>7. USD/CNY 昨日值改用 12/24 報表之 Yahoo 即時值 6.6784：Yahoo 歷史表 12/18～12/24 收盤均為 6.7052，未逐日更新，若照用將使今日漲跌失真（-0.32%）；兆豐人民幣「昨日中間價(估)」同此處理。今日值 6.6835 與 x-rates 6.6833 一致。</div>
+<div class="section sec-line"><div class="section-head">LINE 訊息純文字</div><div class="line-box"><div class="line-content">每日外匯市場主要貨幣動態資訊已產出（2026-12-28）。<br><br>【今日重點】<br>・美元指數：106.45（今日 +0.37%／距三月低點 +6.26%）<br>・美元/台幣：33.0410（今日 -0.04%／距三月低點 +4.57%）<br>・美元/日圓：162.790（今日 +0.61%／距三月低點 +4.29%）<br>・黃金期貨 GC=F：3,612.40 USD（今日 -0.94%／距三月低點 +5.47%）<br><br>【今日波動最大】<br>・黃金期貨 GC=F -0.94%<br>・USD/JPY +0.61%<br>・USD/AUD +0.17%<br><br>【本週注意】近三月查詢區間推移至 9/19 起（首筆資料 9/21），9 月中旬的極值已滾出窗口，美元指數、USD/JPY、USD/CAD 等近三月低點上調（如美元指數 99.48→100.18、USD/JPY 154.414→156.096），「距三月低點%」因基準改變而縮小，非匯率大幅變動。今日各項均未跌破近三月低點。<br><br>資料來源：Yahoo Finance（各幣別、GC=F、DX-Y.NYB）、兆豐銀行牌告（twrates.com）、x-rates（交叉驗證）等公開資料來源。<br>匯率今日值為 Yahoo Finance 即時報價、昨日值為 Yahoo 上一交易日 12/24 收盤（USD/CNY 例外，見報表說明）；兆豐今日牌告為 17:06，其「昨收」「近三月低點」欄位為 USD/TWD 橋接估算值，非官方歷史牌告。<br>本報表由 AI 自動產出，僅供參考。</div></div></div>
+<div class="footer">本報表由 AI 自動產出，僅供參考</div>
+</div></body></html>
